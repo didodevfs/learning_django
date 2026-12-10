@@ -36,9 +36,6 @@ def cadastro(request):
         form = CadastroForms(request.POST)
 
         if form.is_valid():
-            if form['senha'].value() != form['senha_confirmacao'].value():
-                messages.error(request, 'Atenção! As senhas NÃO são iguais.')
-                return redirect('cadastro')
 
             nome_cadastro = form['nome_cadastro'].value()
             email = form['email'].value()

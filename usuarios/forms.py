@@ -70,3 +70,23 @@ class CadastroForms(forms.Form):
             }
         )
     )
+
+    def clean_nome_cadastro(self):
+        nome = self.cleaned_data.get("nome_cadastro")
+
+        if nome:
+            nome = nome.strip()
+            if ' ' in nome:
+                raise forms.ValidationError("Não é possível inserir espaços dentro do campo 'Nome de Cadastro'")
+            else:
+                return nome
+            
+    def clean_senha_confirmacao(self):
+        senha = self.cleaned_data.get('senha')
+        senha_confirmacao = self.cleaned_data.get('senha_confirmacao')
+
+        if senha and senha_confirmacao:
+            if senha != senha_confirmacao:
+                raise forms.ValidationError('Atenção! As senhas NÃO são iguais.')
+            else:
+                return senha_confirmacao
